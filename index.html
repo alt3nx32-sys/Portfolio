@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>alt3n</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen selection:bg-white/20 selection:text-white">
+    <canvas id="matrix-bg" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- top menu bar -->
+    <div class="sticky top-0 z-40 px-4 pt-3">
+        <header class="menubar max-w-6xl mx-auto h-11 px-4 rounded-xl flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="#top" class="mono text-xs font-medium text-white flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                    alt3n
+                </a>
+                <nav class="hidden sm:flex items-center gap-4 text-xs text-neutral-400">
+                    <a href="#console" class="hover:text-white transition-colors">console</a>
+                    <a href="#projects" class="hover:text-white transition-colors">projects</a>
+                    <a href="#setup" class="hover:text-white transition-colors">setup</a>
+                    <a href="#arcade" class="hover:text-white transition-colors">arcade</a>
+                    <a href="#games" class="hover:text-white transition-colors">games</a>
+                    <a href="#forum" class="hover:text-white transition-colors">forum</a>
+                </nav>
+            </div>
+            <span id="clock" class="mono text-[11px] text-neutral-400 tabular-nums">--:--</span>
+        </header>
+    </div>
+
+    <div id="top" class="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-20">
+        <div class="layout">
+            <!-- left column -->
+            <main class="main-col space-y-10">
+
+                <!-- intro -->
+                <section class="space-y-4">
+                    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+                        hyper <span class="text-neutral-600 font-normal">/</span> alt3n
+                    </h1>
+                    <p class="text-sm sm:text-base text-neutral-400 leading-relaxed max-w-xl">
+                        I mess with low-level hardware, custom ROMs, embedded systems, and system tweaking.
+                        Currently running <span class="mono text-[13px] text-neutral-200">Windows 10 Ghost Spectre Edition</span> on my main machine.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <a href="#projects" class="mono text-xs px-3.5 py-2 rounded-lg bg-neutral-100 text-black font-medium hover:bg-white transition-colors">
+                            view projects ↓
+                        </a>
+                        <a href="https://github.com/alt3nx32-sys" target="_blank" rel="noopener noreferrer" class="mono text-xs px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.04] text-neutral-200 hover:bg-white/10 transition-colors">
+                            GitHub ↗
+                        </a>
+                    </div>
+                </section>
+
+                <!-- zsh console -->
+                <section id="console">
+                    <div id="console-win" class="window">
+                        <div class="titlebar">
+                            <div class="dots">
+                                <span class="dot dot-r"></span>
+                                <span class="dot dot-y"></span>
+                                <span class="dot dot-g"></span>
+                            </div>
+                            <div class="mono text-[11px] text-neutral-400">alt3n@ghost-spectre — zsh</div>
+                            <button id="expand-console" type="button" class="mono text-[11px] text-neutral-400 hover:text-white cursor-pointer">[expand]</button>
+                        </div>
+
+                        <div id="term-out" class="p-4 h-64 overflow-y-auto mono text-xs leading-relaxed text-neutral-300 space-y-2">
+                            <div class="text-neutral-500">Windows 10 Ghost Spectre Edition — type <span class="text-[#30d158]">help</span> for commands.</div>
+                        </div>
+
+                        <div class="px-4 py-2 border-t border-white/[0.06] bg-white/[0.015] flex flex-wrap gap-1.5">
+                            <button type="button" data-cmd="help" class="chip tag hover:text-white cursor-pointer">help</button>
+                            <button type="button" data-cmd="whoami" class="chip tag hover:text-white cursor-pointer">whoami</button>
+                            <button type="button" data-cmd="os" class="chip tag hover:text-white cursor-pointer">os</button>
+                            <button type="button" data-cmd="neofetch" class="chip tag hover:text-white cursor-pointer">neofetch</button>
+                            <button type="button" data-cmd="projects" class="chip tag hover:text-white cursor-pointer">projects</button>
+                            <button type="button" data-cmd="skills" class="chip tag hover:text-white cursor-pointer">skills</button>
+                            <button type="button" data-cmd="hardware" class="chip tag hover:text-white cursor-pointer">hardware</button>
+                            <button type="button" data-cmd="games" class="chip tag hover:text-white cursor-pointer">games</button>
+                            <button type="button" data-cmd="github" class="chip tag hover:text-white cursor-pointer">github</button>
+                            <button type="button" data-cmd="fish" class="chip tag hover:text-white cursor-pointer">fish</button>
+                            <button type="button" data-cmd="play" class="chip tag hover:text-white cursor-pointer">play</button>
+                            <button type="button" data-cmd="clear" class="chip tag hover:text-white cursor-pointer">clear</button>
+                        </div>
+
+                        <form id="term-form" class="px-4 py-2.5 border-t border-white/[0.08] bg-black/30 flex items-center gap-2 mono text-xs">
+                            <span class="text-[#30d158] shrink-0">alt3n@ghost-spectre ~ %</span>
+                            <input id="term-input" type="text" autocomplete="off" spellcheck="false" class="w-full bg-transparent outline-none text-white placeholder:text-neutral-600" placeholder="enter command (Tab to complete, ↑/↓ history)">
+                        </form>
+                    </div>
+                </section>
+
+                <!-- projects -->
+                <section id="projects" class="space-y-4">
+                    <div class="flex items-baseline justify-between">
+                        <h2 class="text-sm font-medium text-white mono">~/projects</h2>
+                        <span class="mono text-[11px] text-neutral-500">5 items</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <article class="item space-y-2.5">
+                            <h3 class="text-sm font-medium text-white">ESP32-S3 Firmware &amp; OLED Menu</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Custom firmware with an SSD1306 menu UI and GPIO button controls, built in PlatformIO / ESP-IDF.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="tag">PlatformIO</span>
+                                <span class="tag">ESP-IDF</span>
+                                <span class="tag">SSD1306</span>
+                            </div>
+                        </article>
+
+                        <article class="item space-y-2.5">
+                            <h3 class="text-sm font-medium text-white">Pi Zero 2 W Cyberdeck &amp; BT Bridge</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Portable build with a 16×2 I2C LCD and WM8960 Audio HAT, plus a low-latency Alpine Linux + ESP32-S3 DualShock 4 bridge.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="tag">RPi Zero 2 W</span>
+                                <span class="tag">Alpine Linux</span>
+                                <span class="tag">ESP32-S3</span>
+                            </div>
+                        </article>
+
+                        <article class="item space-y-2.5">
+                            <h3 class="text-sm font-medium text-white">Android Custom ROMs &amp; Recovery</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Debugging TWRP / OrangeFox, unlocking bootloaders, flashing GSI images, and setting up Magisk.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="tag">TWRP</span>
+                                <span class="tag">GSI</span>
+                                <span class="tag">Magisk</span>
+                            </div>
+                        </article>
+
+                        <article class="item space-y-2.5">
+                            <h3 class="text-sm font-medium text-white">PS4 Slim 14.02 SSD &amp; GoldHEN</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Teardown, internal SSD swap for better load times, and a clean GoldHEN homebrew setup on 14.02.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="tag">PS4 Slim</span>
+                                <span class="tag">SSD</span>
+                                <span class="tag">GoldHEN</span>
+                            </div>
+                        </article>
+
+                        <article class="item space-y-2.5 sm:col-span-2">
+                            <h3 class="text-sm font-medium text-white">E-Scooter Hardware Mods</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Hardware and firmware work on Xiaomi Mi Electric Scooter 3 Lite and KuKirin G2 — under-deck LEDs, suspension, UART/ST-Link flashing.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="tag">Mi 3 Lite</span>
+                                <span class="tag">KuKirin G2</span>
+                                <span class="tag">ST-Link</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- setup & os -->
+                <section id="setup" class="space-y-4">
+                    <h2 class="text-sm font-medium text-white mono">~/setup</h2>
+
+                    <div class="item space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div class="space-y-1.5">
+                                <div class="mono text-neutral-500">os</div>
+                                <div class="text-neutral-200 font-medium">Windows 10 Ghost Spectre Edition</div>
+                                <p class="text-neutral-400 leading-relaxed">Debloated daily driver with less background noise and lower latency.</p>
+                                <div class="mono text-neutral-500 pt-2">also used</div>
+                                <div class="text-neutral-300">Arch Linux / KDE Plasma / bspwm</div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="mono text-neutral-500">machines</div>
+                                <ul class="text-neutral-300 space-y-1">
+                                    <li>PC 1: i3-8100 / GTX 1050 Ti</li>
+                                    <li>PC 2: i7-4790 / 32GB DDR3</li>
+                                    <li>Laptop: Ryzen 5 3500U</li>
+                                    <li>Boards: ESP32-S3, RPi Zero 2 W</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+                            <span class="tag">Python</span>
+                            <span class="tag">C / C++</span>
+                            <span class="tag">Bash</span>
+                            <span class="tag">PlatformIO</span>
+                            <span class="tag">ESP-IDF</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">ADB / Fastboot</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- mini arcade -->
+                <section id="arcade" class="space-y-3">
+                    <div class="flex items-baseline justify-between">
+                        <h2 class="text-sm font-medium text-white mono">~/arcade</h2>
+                        <span class="mono text-[11px] text-neutral-500">A/D or ←/→ · P pause</span>
+                    </div>
+                    <div class="window">
+                        <div class="titlebar">
+                            <div class="dots">
+                                <span class="dot dot-r"></span>
+                                <span class="dot dot-y"></span>
+                                <span class="dot dot-g"></span>
+                            </div>
+                            <div class="mono text-[11px] text-neutral-400">dodge.sh</div>
+                            <div class="mono text-[11px] text-neutral-300 tabular-nums">
+                                SCORE <span id="game-score" class="text-[#30d158]">0</span> · BEST <span id="game-best">0</span>
+                            </div>
+                        </div>
+                        <div class="relative bg-black/70">
+                            <canvas id="dodge-canvas" width="640" height="220" class="w-full h-52 block cursor-crosshair"></canvas>
+                            <div id="game-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/65 backdrop-blur-[2px] gap-2.5 text-center px-4">
+                                <div id="game-status" class="mono text-xs text-neutral-200">DODGE — steer clear of falling blocks</div>
+                                <button id="game-start" type="button" class="mono text-xs px-3.5 py-1.5 rounded-lg bg-neutral-100 text-black font-medium hover:bg-white transition-colors cursor-pointer">
+                                    start run
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+<!-- lightweight forum -->
+                <section id="forum" class="space-y-4">
+                    <div class="flex items-baseline justify-between">
+                        <h2 class="text-sm font-medium text-white mono">~/forum</h2>
+                        <span id="forum-count" class="mono text-[11px] text-neutral-500">0 threads</span>
+                    </div>
+
+                    <div class="window">
+                        <div class="titlebar">
+                            <div class="dots">
+                                <span class="dot dot-r"></span>
+                                <span class="dot dot-y"></span>
+                                <span class="dot dot-g"></span>
+                            </div>
+                            <div class="mono text-[11px] text-neutral-400">board.sh</div>
+                            <div class="flex items-center gap-1.5 mono text-[11px]" id="forum-filters">
+                                <button type="button" data-board="all" class="fboard fboard-active px-2 py-0.5 rounded cursor-pointer">all</button>
+                                <button type="button" data-board="hw" class="fboard px-2 py-0.5 rounded text-neutral-400 hover:text-white cursor-pointer">hw</button>
+                                <button type="button" data-board="os" class="fboard px-2 py-0.5 rounded text-neutral-400 hover:text-white cursor-pointer">os</button>
+                                <button type="button" data-board="games" class="fboard px-2 py-0.5 rounded text-neutral-400 hover:text-white cursor-pointer">games</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 space-y-4">
+                            <!-- new thread form -->
+                            <form id="forum-form" class="p-3 rounded-xl bg-black/40 border border-white/[0.07] space-y-2.5 mono text-xs">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <input id="forum-author" type="text" maxlength="24" placeholder="nick (default: alt3n)" class="px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white placeholder:text-neutral-600 outline-none focus:border-white/25">
+                                    <input id="forum-title" type="text" maxlength="80" required placeholder="thread title..." class="sm:col-span-2 px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white placeholder:text-neutral-600 outline-none focus:border-white/25">
+                                </div>
+                                <textarea id="forum-body" rows="2" maxlength="400" required placeholder="write a post, tweak note, or question..." class="w-full px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white placeholder:text-neutral-600 outline-none focus:border-white/25 resize-y"></textarea>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 text-[11px]">
+                                        <span class="text-neutral-500">board:</span>
+                                        <select id="forum-board" class="px-2 py-1 rounded bg-[#141418] border border-white/10 text-neutral-200 outline-none">
+                                            <option value="hw">hw</option>
+                                            <option value="os">os</option>
+                                            <option value="games">games</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-neutral-100 text-black font-medium hover:bg-white transition-colors cursor-pointer">
+                                        post thread
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- threads list -->
+                            <div id="forum-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- games -->
+                <section id="games" class="space-y-3">
+                    <h2 class="text-sm font-medium text-white mono">~/games</h2>
+                    <div class="item flex flex-wrap gap-2">
+                        <span class="tag">Counter-Strike 2</span>
+                        <span class="tag">Fortnite</span>
+                        <span class="tag">GTA V / Online</span>
+                        <span class="tag">Euro Truck Simulator 2</span>
+                        <span class="tag">Valorant</span>
+                        <span class="tag">Geometry Dash</span>
+                        <span class="tag">Retro Classics</span>
+                    </div>
+                </section>
+            </main>
+
+            <!-- right sidebar -->
+            <aside class="side-col space-y-4">
+                <!-- fisch sim widget (map + cast/reel + rods + tools) -->
+                <div id="fisch-widget" class="window">
+                    <div class="titlebar">
+                        <div class="dots">
+                            <span class="dot dot-r"></span>
+                            <span class="dot dot-y"></span>
+                            <span class="dot dot-g"></span>
+                        </div>
+                        <div class="mono text-[11px] text-neutral-400">fisch.sh</div>
+                        <div class="mono text-[11px] text-[#30d158] tabular-nums">$<span id="fisch-cash">0</span></div>
+                    </div>
+
+                    <div class="p-3.5 space-y-3 mono text-xs">
+                        <!-- mini tabs -->
+                        <div class="grid grid-cols-3 gap-1 bg-black/40 p-1 rounded-lg border border-white/[0.06]">
+                            <button type="button" data-ftab="fish" class="ftab ftab-active py-1 rounded text-[11px] cursor-pointer">water</button>
+                            <button type="button" data-ftab="rods" class="ftab py-1 rounded text-[11px] text-neutral-400 hover:text-white cursor-pointer">rods</button>
+                            <button type="button" data-ftab="tools" class="ftab py-1 rounded text-[11px] text-neutral-400 hover:text-white cursor-pointer">tools</button>
+                        </div>
+
+                        <!-- TAB 1: MAP + WATER -->
+                        <div id="ftab-fish" class="space-y-3">
+                            <!-- interactive zone map -->
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between text-[10px] text-neutral-500">
+                                    <span>map // spots</span>
+                                    <span id="spot-risk" class="text-neutral-300">LOW</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5" id="spot-map"></div>
+                            </div>
+
+                            <!-- water canvas -->
+                            <div class="relative rounded-lg overflow-hidden border border-white/[0.08] bg-black/70">
+                                <canvas id="fisch-canvas" width="320" height="105" class="w-full h-24 block"></canvas>
+                                <div class="px-2.5 py-1.5 bg-black/50 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+                                    <span id="fisch-state" class="text-neutral-300">ready to cast</span>
+                                    <span id="fisch-sonar" class="text-neutral-500"></span>
+                                </div>
+                            </div>
+
+                            <!-- reel / tension meters -->
+                            <div id="reel-bars" class="hidden space-y-1.5 bg-black/40 p-2 rounded-lg border border-white/[0.06] text-[10px]">
+                                <div class="flex justify-between">
+                                    <span class="text-neutral-400">reel</span>
+                                    <span id="reel-pct" class="text-[#30d158]">0%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-white/10 rounded overflow-hidden">
+                                    <div id="reel-bar" class="h-full bg-[#30d158] w-0 transition-[width] duration-75"></div>
+                                </div>
+                                <div class="flex justify-between pt-0.5">
+                                    <span class="text-neutral-400">line stress</span>
+                                    <span id="stress-pct" class="text-neutral-300">0%</span>
+                                </div>
+                                <div class="h-1.5 w-full bg-white/10 rounded overflow-hidden">
+                                    <div id="stress-bar" class="h-full bg-amber-400 w-0 transition-[width] duration-75"></div>
+                                </div>
+                            </div>
+
+                            <!-- main action button -->
+                            <button id="fisch-btn" type="button" class="w-full py-2 rounded-lg bg-neutral-100 text-black font-medium text-xs hover:bg-white transition-colors cursor-pointer">
+                                cast line
+                            </button>
+
+                            <!-- last catch + sell -->
+                            <div id="catch-card" class="p-2.5 rounded-lg bg-black/40 border border-white/[0.06] flex items-center justify-between gap-2 text-[11px]">
+                                <div class="min-w-0">
+                                    <div id="catch-name" class="text-neutral-200 truncate">no catch yet</div>
+                                    <div id="catch-meta" class="text-[10px] text-neutral-500">cast into a spot</div>
+                                </div>
+                                <button id="sell-btn" type="button" disabled class="px-2.5 py-1 rounded bg-white/10 text-neutral-500 text-[11px] shrink-0 disabled:opacity-40 cursor-pointer">
+                                    sell
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: RODS SHOP -->
+                        <div id="ftab-rods" class="hidden space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+
+                        <!-- TAB 3: TOOLS SHOP -->
+                        <div id="ftab-tools" class="hidden space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+                    </div>
+                </div>
+
+                <!-- status.txt -->
+                <div class="window">
+                    <div class="titlebar">
+                        <div class="dots">
+                            <span class="dot dot-r"></span>
+                            <span class="dot dot-y"></span>
+                            <span class="dot dot-g"></span>
+                        </div>
+                        <div class="mono text-[11px] text-neutral-400">status.txt</div>
+                        <div class="w-10"></div>
+                    </div>
+                    <div class="p-4 mono text-xs space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-neutral-500">os</span>
+                            <span class="text-neutral-200 text-right">Win10 Ghost Spectre</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-neutral-500">shell</span>
+                            <span class="text-neutral-200">zsh / bash</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-neutral-500">location</span>
+                            <span class="text-neutral-200">Poland</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
+                            <span class="text-neutral-500">status</span>
+                            <span class="text-[#30d158] flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+                                building &amp; breaking
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- now.log -->
+                <div class="window">
+                    <div class="titlebar">
+                        <div class="dots">
+                            <span class="dot dot-r"></span>
+                            <span class="dot dot-y"></span>
+                            <span class="dot dot-g"></span>
+                        </div>
+                        <div class="mono text-[11px] text-neutral-400">now.log</div>
+                        <div class="w-10"></div>
+                    </div>
+                    <ul class="p-4 space-y-2.5 text-xs text-neutral-300 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="mono text-[#30d158] mt-0.5">&gt;</span>
+                            <span>ESP32-S3 / OLED menu firmware work</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mono text-[#30d158] mt-0.5">&gt;</span>
+                            <span>Pi Zero 2 W + Alpine Linux bridge</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mono text-[#30d158] mt-0.5">&gt;</span>
+                            <span>Tuning Windows 10 Ghost Spectre</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- contact & footer -->
+                <div class="pt-2 space-y-3">
+                    <button id="copy-discord" type="button" class="w-full mono text-xs px-3.5 py-2.5 rounded-lg bg-neutral-100 text-black font-medium hover:bg-white transition-colors cursor-pointer">
+                        Discord: <span id="discord-handle">xn00t_</span>
+                    </button>
+                    <footer class="px-1 flex items-center justify-between text-[11px] mono text-neutral-500">
+                        <span>alt3n</span>
+                        <span>win10 ghost spectre</span>
+                    </footer>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-8 opacity-0 pointer-events-none z-50 px-3.5 py-2 rounded-full bg-neutral-900/90 backdrop-blur-md border border-white/15 text-neutral-100 mono text-xs flex items-center gap-2 shadow-xl">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
+        Copied to clipboard
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
